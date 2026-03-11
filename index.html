@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoViva | Preservando o Futuro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['DM Serif Display', 'serif'],
+                        'sans': ['Nunito Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'forest': '#1a4d2e',
+                        'sage': '#4f772d',
+                        'sand': '#f5f5dc',
+                        'terracotta': '#e07a5f',
+                        'ocean': '#3d5a80',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'sway': 'sway 4s ease-in-out infinite',
+                        'grow': 'grow 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        sway: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        grow: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .organic-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+        .organic-shape-2 {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-5 10-15 15-15 25s10 15 15 25c5-10 15-15 15-25s-10-15-15-25z' fill='%234f772d' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .hover-grow {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hover-grow:hover {
+            transform: scale(1.05);
+        }
+        .btn-organic {
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            transition: all 0.3s ease;
+        }
+        .btn-organic:hover {
+            border-radius: 15px 255px 15px 225px / 255px 15px 225px 15px;
+        }
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-sand text-forest font-sans overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-sand/95 backdrop-blur-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <svg class="w-10 h-10 text-forest transform group-hover:rotate-12 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    <path d="M17,8C8,10,5.9,16.17,3.82,21.34L5.71,22l1-2.3A4.49,4.49,0,0,0,8,20C19,20,22,3,22,3C21,5,14,5.25,9,6.25S2,11.5,2,13.5a6.22,6.22,0,0,0,1.75,3.75C7,8,17,8,17,8Z"/>
+                </svg>
+                <span class="font-serif text-2xl text-forest">EcoViva</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#sobre" class="text-forest/80 hover:text-terracotta font-medium transition-colors relative group">
+                    Sobre
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-terracotta transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#projetos" class="text-forest/80 hover:text-terracotta font-medium transition-colors relative group">
+                    Projetos
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-terracotta transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#impacto" class="text-forest/80 hover:text-terracotta font-medium transition-colors relative group">
+                    Impacto
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-terracotta transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#como-ajudar" class="text-forest/80 hover:text-terracotta font-medium transition-colors relative group">
+                    Como Ajudar
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-terracotta transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#doar" class="btn-organic px-6 py-2 bg-terracotta text-white font-semibold hover:bg-orange-600 transition-colors shadow-lg hover:shadow-xl">
+                    Doar Agora
+                </a>
+            </div>
+            
+            <button class="md:hidden text-forest" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-sand border-t border-forest/10">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#sobre" class="block text-forest hover:text-terracotta">Sobre</a>
+                <a href="#projetos" class="block text-forest hover:text-terracotta">Projetos</a>
+                <a href="#impacto" class="block text-forest hover:text-terracotta">Impacto</a>
+                <a href="#como-ajudar" class="block text-forest hover:text-terracotta">Como Ajudar</a>
+                <a href="#doar" class="block text-terracotta font-semibold">Doar Agora</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden leaf-pattern">
+        <div class="absolute top-20 right-10 w-64 h-64 bg-sage/20 organic-shape animate-float blur-3xl"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-terracotta/10 organic-shape-2 animate-sway blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8 reveal-up">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-forest/10 rounded-full text-forest text-sm font-semibold">
+                    <span class="w-2 h-2 bg-sage rounded-full animate-pulse"></span>
+                    Protegendo a Natureza desde 2010
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl leading-tight text-shadow">
+                    Cada <span class="text-terracotta italic">árvore</span> conta uma história de <span class="text-sage italic">esperança</span>
+                </h1>
+                <p class="text-forest/70 text-lg md:text-xl leading-relaxed max-w-lg">
+                    Trabalhamos para restaurar ecossistemas, proteger espécies ameaçadas e criar um futuro sustentável para as próximas gerações.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#doar" class="btn-organic px-8 py-4 bg-forest text-white font-semibold hover:bg-forest/90 transition-all shadow-lg hover:shadow-2xl inline-flex items-center gap-2">
+                        Faça Parte da Mudança
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                    <a href="#projetos" class="px-8 py-4 border-2 border-forest text-forest font-semibold rounded-full hover:bg-forest hover:text-white transition-all">
+                        Nossos Projetos
+                    </a>
+                </div>
+                <div class="flex items-center gap-6 pt-4">
+                    <div class="flex -space-x-3">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-sand object-cover" alt="Voluntário">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-sand object-cover" alt="Voluntário">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-sand object-cover" alt="Voluntário">
+                    </div>
+                    <div class="text-sm">
+                        <span class="font-bold text-forest">+2.500</span> <span class="text-forest/70">voluntários ativos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative hidden md:block">
+                <div class="absolute inset-0 bg-gradient-to-br from-sage/30 to-terracotta/20 organic-shape transform rotate-6"></div>
+                <div class="relative organic-shape overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&h=600&fit=crop" alt="Nature preservation" class="w-full h-auto object-cover transform hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl animate-float" style="animation-delay: 1s;">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <div>
+                            <div class="font-bold text-forest">50.000+</div>
+                            <div class="text-xs text-forest/60">Árvores plantadas</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-forest text-sand relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal-up">
+                    <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-terracotta counter" data-target="50000">0</div>
+                    <div class="text-sand/80">Árvores Plantadas</div>
+                </div>
+                <div class="reveal-up" style="transition-delay: 100ms;">
+                    <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-terracotta counter" data-target="120">0</div>
+                    <div class="text-sand/80">Projetos Ativos</div>
+                </div>
+                <div class="reveal-up" style="transition-delay: 200ms;">
+                    <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-terracotta counter" data-target="35">0</div>
+                    <div class="text-sand/80">Parceiros</div>
+                </div>
+                <div class="reveal-up" style="transition-delay: 300ms;">
+                    <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-terracotta counter" data-target="15">0</div>
+                    <div class="text-sand/80">Anos de Atuação</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal-up">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-8">
+                            <div class="organic-shape overflow-hidden shadow-lg hover-grow">
+                                <img src="https://images.unsplash.com/photo-1535083252457-6080fe29be45?w=400&h=500&fit=crop" alt="Voluntários" class="w-full h-64 object-cover">
+                            </div>
+                            <div class="organic-shape-2 overflow-hidden shadow-lg hover-grow bg-terracotta p-6 text-white">
+                                <div class="text-3xl font-serif font-bold mb-2">2010</div>
+                                <div class="text-sm">Ano de fundação</div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="organic-shape-2 overflow-hidden shadow-lg hover-grow bg-forest p-6 text-white">
+                                <svg class="w-8 h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                <div class="text-sm">Movimento voluntário</div>
+                            </div>
+                            <div class="organic-shape overflow-hidden shadow-lg hover-grow">
+                                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&h=500&fit=crop" alt="Comunidade" class="w-full h-64 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6 reveal-up">
+                    <div class="inline-flex items-center gap-2 text-terracotta font-semibold">
+                        <span class="w-8 h-[2px] bg-terracotta"></span>
+                        Quem Somos
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-forest leading-tight">
+                        Conectando pessoas à natureza para um <span class="text-sage italic">amanhã melhor</span>
+                    </h2>
+                    <p class="text-forest/70 text-lg leading-relaxed">
+                        A EcoViva nasceu do sonho de um grupo de biólogos e ativistas que acreditavam na força coletiva para transformar o meio ambiente. Hoje, somos uma das maiores ONGs ambientais do Brasil.
+                    </p>
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-sage/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-forest mb-1">Missão</h4>
+                                <p class="text-forest/70">Restaurar e preservar ecossistemas brasileiros através de ações concretas e educação ambiental.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-sage/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-forest mb-1">Visão</h4>
+                                <p class="text-forest/70">Um Brasil onde humanos e natureza coexistem em equilíbrio harmônico e sustentável.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projetos" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+                <div class="inline-flex items-center gap-2 text-terracotta font-semibold mb-4">
+                    <span class="w-8 h-[2px] bg-terracotta"></span>
+                    Nossos Projetos
+                    <span class="w-8 h-[2px] bg-terracotta"></span>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl text-forest mb-6">Iniciativas que Transformam</h2>
+                <p class="text-forest/70 text-lg">Conheça as áreas onde atuamos para fazer a diferença no meio ambiente.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-3xl shadow-lg hover-grow cursor-pointer reveal-up">
+                    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600&h=400&fit=crop" alt="Reflorestamento" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div class="w-12 h-12 bg-terracotta rounded-2xl flex items-center justify-center mb-4 transform group-hover:rotate-12 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-2">Reflorestamento</h3>
+                        <p class="text-white/80 text-sm mb-4">Recuperação de áreas degradadas com espécies nativas da Mata Atlântica e Amazônia.</p>
+                        <span class="inline-flex items-center gap-1 text-terracotta font-semibold text-sm group-hover:gap-2 transition-all">
+                            Ver projeto <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl shadow-lg hover-grow cursor-pointer reveal-up" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1535083783855-76462b2f9ce8?w=600&h=400&fit=crop" alt="Fauna" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div class="w-12 h-12 bg-ocean rounded-2xl flex items-center justify-center mb-4 transform group-hover:rotate-12 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-2">Proteção da Fauna</h3>
+                        <p class="text-white/80 text-sm mb-4">Resgate, reabilitação e reintrodução de animais silvestres em seu habitat natural.</p>
+                        <span class="inline-flex items-center gap-1 text-ocean font-semibold text-sm group-hover:gap-2 transition-all">
+                            Ver projeto <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl shadow-lg hover-grow cursor-pointer reveal-up" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=400&fit=crop" alt="Educação" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div class="w-12 h-12 bg-sage rounded-2xl flex items-center justify-center mb-4 transform group-hover:rotate-12 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-2">Educação Ambiental</h3>
+                        <p class="text-white/80 text-sm mb-4">Programas educativos em escolas e comunidades para formar guardiões da natureza.</p>
+                        <span class="inline-flex items-center gap-1 text-sage font-semibold text-sm group-hover:gap-2 transition-all">
+                            Ver projeto <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impacto" class="py-24 bg-forest text-sand relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z" fill="white">
+                    <animate attributeName="d" dur="10s" repeatCount="indefinite"
+                        values="M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z;
+                                M0,50 Q25,70 50,50 T100,50 L100,100 L0,100 Z;
+                                M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z"/>
+                </path>
+            </svg>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal-up">
+                    <div class="inline-flex items-center gap-2 text-terracotta font-semibold mb-4">
+                        <span class="w-8 h-[2px] bg-terracotta"></span>
+                        Nosso Impacto
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl mb-6">Resultados que Inspiram</h2>
+                    <p class="text-sand/80 text-lg mb-8">Cada número representa uma vida, uma árvore, um ecossistema recuperado. Nosso trabalho é mensurável e transformador.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Redução de CO₂</span>
+                                <span class="text-terracotta font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-terracotta h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Áreas Recuperadas</span>
+                                <span class="text-sage font-bold">92%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-sage h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Engajamento Comunitário</span>
+                                <span class="text-ocean font-bold">78%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-ocean h-2 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal-up">
+                    <div class="organic-shape bg-terracotta/20 absolute inset-0 transform rotate-3"></div>
+                    <div class="relative organic-shape overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&h=600&fit=crop" alt="Impacto ambiental" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-white text-forest p-6 rounded-2xl shadow-xl">
+                        <div class="text-4xl font-serif font-bold text-terracotta mb-1">2.5M</div>
+                        <div class="text-sm">toneladas de CO₂ evitadas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section id="como-ajudar" class="py-24 bg-sand relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+                <div class="inline-flex items-center gap-2 text-terracotta font-semibold mb-4">
+                    <span class="w-8 h-[2px] bg-terracotta"></span>
+                    Como Ajudar
+                    <span class="w-8 h-[2px] bg-terracotta"></span>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl text-forest mb-6">Faça Parte da Mudança</h2>
+                <p class="text-forest/70 text-lg">Existem várias formas de contribuir com nossa missão. Escolha a que mais combina com você.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-grow text-center group reveal-up cursor-pointer">
+                    <div class="w-20 h-20 mx-auto bg-terracotta/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-terracotta transition-colors duration-300">
+                        <svg class="w-10 h-10 text-terracotta group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-3">Doe</h3>
+                    <p class="text-forest/70 mb-6">Sua contribuição financeira ajuda a manter nossos projetos e expandir nosso alcance.</p>
+                    <button class="btn-organic px-6 py-2 bg-terracotta text-white font-semibold hover:bg-orange-600 transition-colors w-full">
+                        Doar Agora
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-grow text-center group reveal-up cursor-pointer" style="transition-delay: 100ms;">
+                    <div class="w-20 h-20 mx-auto bg-sage/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-sage transition-colors duration-300">
+                        <svg class="w-10 h-10 text-sage group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-3">Voluntarie-se</h3>
+                    <p class="text-forest/70 mb-6">Doe seu tempo e habilidades. Temos oportunidades presenciais e remotas.</p>
+                    <button class="btn-organic px-6 py-2 bg-sage text-white font-semibold hover:bg-green-700 transition-colors w-full">
+                        Ser Voluntário
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-grow text-center group reveal-up cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="w-20 h-20 mx-auto bg-ocean/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-ocean transition-colors duration-300">
+                        <svg class="w-10 h-10 text-ocean group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-3">Divulgue</h3>
+                    <p class="text-forest/70 mb-6">Compartilhe nossa causa nas redes sociais e ajude a amplificar nossa mensagem.</p>
+                    <button class="btn-organic px-6 py-2 bg-ocean text-white font-semibold hover:bg-blue-700 transition-colors w-full">
+                        Compartilhar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 bg-terracotta text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="url(#pattern)" />
+                <defs>
+                    <pattern id="pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <circle cx="10" cy="10" r="1" fill="white"/>
+                    </pattern>
+                </defs>
+            </svg>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal-up">
+            <h2 class="font-serif text-3xl md:text-4xl mb-4">Fique por Dentro</h2>
+            <p class="text-white/90 mb-8">Receba novidades sobre nossos projetos, dicas de sustentabilidade e histórias inspiradoras diretamente no seu email.</p>
+            <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto" onsubmit="event.preventDefault(); alert('Inscrição realizada com sucesso!');">
+                <input type="email" placeholder="Seu melhor email" class="flex-1 px-6 py-3 rounded-full text-forest focus:outline-none focus:ring-2 focus:ring-white/50" required>
+                <button type="submit" class="px-8 py-3 bg-forest text-white font-semibold rounded-full hover:bg-forest/90 transition-colors">
+                    Inscrever
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest text-sand py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-8 h-8 text-sage" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17,8C8,10,5.9,16.17,3.82,21.34L5.71,22l1-2.3A4.49,4.49,0,0,0,8,20C19,20,22,3,22,3C21,5,14,5.25,9,6.25S2,11.5,2,13.5a6.22,6.22,0,0,0,1.75,3.75C7,8,17,8,17,8Z"/>
+                        </svg>
+                        <span class="font-serif text-2xl">EcoViva</span>
+                    </div>
+                    <p class="text-sand/70 max-w-sm">Trabalhando incansavelmente pela preservação ambiental e um futuro sustentável para todos.</p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Links</h4>
+                    <ul class="space-y-2 text-sand/70">
+                        <li><a href="#sobre" class="hover:text-terracotta transition-colors">Sobre Nós</a></li>
+                        <li><a href="#projetos" class="hover:text-terracotta transition-colors">Projetos</a></li>
+                        <li><a href="#impacto" class="hover:text-terracotta transition-colors">Impacto</a></li>
+                        <li><a href="#doar" class="hover:text-terracotta transition-colors">Doar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Contato</h4>
+                    <ul class="space-y-2 text-sand/70">
+                        <li>contato@ecoviva.org.br</li>
+                        <li>+55 (11) 3456-7890</li>
+                        <li>São Paulo, SP - Brasil</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sand/50 text-sm">© 2024 EcoViva. Todos os direitos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const inc = target / speed;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + inc);
+                setTimeout(() => animateCounter(counter), 20);
+            } else {
+                counter.innerText = target.toLocaleString();
+            }
+        };
+
+        // Intersection Observer for counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
